@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pawsome Finds</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="Hebrew storefront page for the Pawsome Finds dog brand, used as its Instagram link in bio. Visitors browse dog products in a full-width product grid and click through to buy, with an affiliate disclosure and a hint for leaving Instagram's in-app browser. Blue, yellow and pink brand colours on white, like a small online shop.">
+<meta name="description" content="מוצרים לכלבים שסניף בחר: השוואת דירוגים, ביקורות ומחירים.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("pf-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<style>
+:root{
+  color-scheme:light dark;
+  --c:#2D3BF0;--y:#FFC93C;--p:#FF8FCF;--m:#8CEBC6;--i:#121212;--pa:#F3F0E8;
+  --bg:light-dark(#fff,#0E1240);
+  --ink:light-dark(#121212,#F3F0E8);
+  --mute:light-dark(#5b5b66,#b9bbd6);
+  --soft:light-dark(#F3F0E8,#181E5C);
+  --line:light-dark(#e6e3da,#2a3170);
+  --brand:light-dark(#2D3BF0,#FFC93C);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Fredoka,Rubik,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+.en{direction:ltr;unicode-bidi:isolate}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:10;background:var(--y);color:var(--i);font-weight:700;padding:10px 18px;border-radius:999px}
+.skip:focus{top:12px}
+.shop:focus{outline:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.hero :focus-visible{outline-color:var(--y)}
+#ig :focus-visible{outline-color:var(--i)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Instagram in-app hint */
+#ig{display:none;background:var(--y);color:var(--i);font-size:15px;font-weight:500}
+#ig.on{display:block}
+#ig .wrap{display:flex;gap:12px;align-items:center;min-height:52px}
+#ig b{font-weight:700}
+#ig button{margin-inline-start:auto;flex:none;background:none;border:0;font:inherit;font-size:20px;width:44px;height:44px;cursor:pointer;color:inherit}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
+.mark{direction:ltr;font-family:Fredoka,sans-serif;font-weight:700;font-size:22px;color:var(--brand);display:flex;align-items:center;white-space:nowrap}
+.ball{display:inline-flex;width:22px;height:22px;border-radius:50%;margin:0 2px;align-items:center;justify-content:center;background:var(--p);border:3px solid var(--brand)}
+.ball svg{fill:#2D3BF0}
+nav{display:flex;gap:22px;font-weight:500;font-size:15px;margin-inline-start:auto;overflow-x:auto}
+nav a{white-space:nowrap;padding:8px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{border-color:var(--brand);color:var(--brand)}
+.theme{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.theme:hover{border-color:var(--brand);color:var(--brand)}
+.theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme=dark] .moon,:root[data-theme=light] .sun{display:none}
+
+/* hero */
+.hero{background:var(--c);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,4vw,64px);min-height:calc(100svh - 69px);max-height:860px;padding-block:clamp(28px,4vh,56px)}
+.kick{display:inline-block;background:var(--y);color:var(--i);font-weight:700;font-size:14px;border-radius:999px;padding:5px 14px;margin-bottom:18px}
+.hero h1{font-size:clamp(48px,min(6.4vw,10.5vh),104px);line-height:.98;letter-spacing:-.01em;color:#fff}
+.hero h1 span{color:var(--y)}
+.hero p{font-size:clamp(17px,1.4vw,19px);line-height:1.45;max-width:46ch;margin:16px 0 26px;color:#e8eaff;text-wrap:pretty}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 24px;border-radius:999px;font-weight:700;font-size:16px;border:2px solid transparent;cursor:pointer;transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}
+
+.btn.y{background:var(--y);color:var(--i)}
+.btn.ghost{border-color:#ffffff88;color:#fff}
+.photo{position:relative;width:100%}
+.photo img{display:block;width:100%;height:auto;max-height:calc(100svh - 160px);aspect-ratio:4/3;object-position:50% 38%;object-fit:cover;border-radius:28px;border:4px solid var(--i);box-shadow:12px 12px 0 var(--i)}
+.photo .stamp{position:absolute;bottom:-22px;right:28px;background:var(--p);color:var(--i);border:3px solid var(--i);border-radius:20px;padding:14px 24px;font-family:Fredoka,Rubik,sans-serif;font-weight:700;font-size:clamp(20px,1.9vw,26px);line-height:1.15;box-shadow:6px 6px 0 var(--i);transform:rotate(-3deg)}
+.photo .stamp small{display:block;font-family:Rubik,sans-serif;font-weight:500;font-size:clamp(14px,1.2vw,17px);margin-top:2px}
+
+/* disclosure */
+.disc{background:var(--soft);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.disc .wrap{padding-block:12px;text-align:center}
+.disc b{color:var(--ink)}
+
+/* shop */
+section.shop{padding-block:clamp(40px,6vw,72px)}
+.shead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.shead h2{font-size:clamp(30px,3.6vw,42px);color:var(--brand)}
+.shead p{margin:6px 0 0;color:var(--mute)}
+.count{font-weight:500;color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg);transition:box-shadow .15s,transform .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #12121218}
+.img{position:relative;aspect-ratio:1;display:block;border-bottom:1px solid var(--line)}
+.img{background:#fff;overflow:hidden}.img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}.card:hover .img img{transform:scale(1.04)}
+.ai{position:absolute;bottom:6px;left:6px;background:#12121247;color:#ffffffe6;font-size:10px;line-height:1.2;font-weight:400;border-radius:4px;padding:2px 5px;text-shadow:0 0 2px #0008;pointer-events:none}
+.tagp{position:absolute;top:12px;right:12px;background:var(--i);color:var(--y);font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px}
+.info{padding:16px 16px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cat{font-size:13px;color:var(--mute)}
+.card h3{font-family:Rubik,sans-serif;font-weight:700;font-size:17px;line-height:1.3}
+.desc{margin:0;font-size:14px;color:var(--mute)}
+.row{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:auto;padding-top:14px}
+.price{font-weight:700;font-size:19px;white-space:nowrap}.price small{font-weight:400;font-size:12px;color:var(--mute);margin-inline-end:3px}
+.meta{margin:2px 0 0;font-size:13px;color:var(--mute)}.star{color:light-dark(#8A5F00,#FFC93C);font-weight:700}
+.price.na{font-weight:400;font-size:14px;color:var(--mute)}
+.buy{min-height:44px;padding:8px 16px;font-size:15px;background:transparent;color:var(--brand);border:2px solid var(--brand);transition:background-color .15s,color .15s,border-color .15s,transform .12s}
+.buy:hover,.buy:focus-visible{background:var(--c);border-color:var(--c);color:#fff}
+.buy{white-space:nowrap}
+.buy.off{background:var(--soft);border-color:var(--line);color:var(--mute);cursor:default}
+.buy.off:hover{transform:none}
+.trust{list-style:none;margin:0 auto;padding:clamp(20px,3vw,28px) clamp(16px,4vw,40px) 0;max-width:1240px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.trust li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;background:transparent;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.trust .ti{grid-row:span 2;width:30px;height:30px;fill:none;stroke:var(--brand);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.trust b{font-size:15px}.trust small{font-size:13px;color:var(--mute)}
+.chip .n{font-size:12px;opacity:.7;margin-inline-start:6px}
+.hero{background-color:var(--c);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 48 48'%3E%3Cg fill='%23ffffff' fill-opacity='.06' transform='rotate(-18 24 24)'%3E%3Cellipse cx='24' cy='31' rx='7' ry='6'/%3E%3Cellipse cx='14' cy='22' rx='3' ry='4'/%3E%3Cellipse cx='20' cy='15' rx='3' ry='4'/%3E%3Cellipse cx='28' cy='15' rx='3' ry='4'/%3E%3Cellipse cx='34' cy='22' rx='3' ry='4'/%3E%3C/g%3E%3C/svg%3E");position:relative}
+.tagp{top:12px;right:12px;background:var(--p);color:var(--i);border:2px solid var(--i);transform:rotate(-4deg);box-shadow:2px 2px 0 var(--i)}
+footer .brandline{display:flex;align-items:center;gap:8px}
+.meta.new{color:var(--mute)}
+.sample{margin:18px 0 0;font-size:13px;color:var(--mute)}
+
+/* category chips */
+.chips{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px}
+.chip{flex:none;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Rubik,sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--brand)}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:light-dark(#fff,#121212)}
+
+.empty{grid-column:1/-1;background:var(--soft);border-radius:20px;padding:40px 20px;text-align:center;color:var(--mute)}
+
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:22px}
+footer a{text-decoration:underline;text-underline-offset:3px}
+.a11y{width:min(720px,calc(100vw - 24px));max-height:min(86vh,900px);padding:0;border:2px solid var(--i);border-radius:22px;background:var(--bg);color:var(--ink);font-size:15px;box-shadow:8px 8px 0 var(--c)}
+.a11y::backdrop{background:#0e1240b3;backdrop-filter:blur(3px)}
+.a11y .dlg{position:relative;padding:clamp(24px,4vw,40px);overflow:auto;max-height:inherit}
+.dlg-x{position:absolute;top:12px;left:12px;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--soft);color:var(--ink);font-size:18px;cursor:pointer}
+.dlg-x:hover{border-color:var(--brand)}
+.a11y h2{font-size:clamp(24px,3vw,32px);color:var(--brand);margin-bottom:14px}
+.a11y h3{font-family:Rubik,sans-serif;font-size:17px;margin:20px 0 6px}
+.a11y p,.a11y ul{margin:0 0 10px}.a11y ul{padding-inline-start:20px}
+.a11y a{text-decoration:underline;color:var(--brand)}
+.disc p{margin:0}.disc p+p{margin-top:4px}
+.card h3 a{color:inherit;text-decoration:none}.card h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.more{min-height:44px;padding:8px 16px;font-size:15px;background:var(--y);color:var(--i);border-color:var(--y);white-space:nowrap;text-decoration:none}
+.more:hover,.more:focus-visible{background:#ffd76a;border-color:#ffd76a}
+/* Product page: #p-<id> in the address shows one product */
+body.pdp-on .hero,body.pdp-on .trust,body.pdp-on #shop{display:none}
+.pdp{display:none;padding-block:clamp(20px,3vw,36px) clamp(48px,7vw,88px)}
+body.pdp-on .pdp{display:block}
+.pdp,.pdp *,.pdp .steps li::before,.bar .bp{font-family:Rubik,system-ui,sans-serif!important}
+.pdp h2{font-weight:700}
+.pdp:focus{outline:none}
+.ptop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 clamp(18px,2.5vw,28px)}
+.back{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:15px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 14px;transition:border-color .15s,color .15s}
+.back:hover{border-color:var(--brand);color:var(--brand)}
+.back svg,.share svg,.ok svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin:0}
+.crumb a{color:var(--mute);text-decoration:none}.crumb a:hover{color:var(--brand)}
+.crumb [aria-current]{color:var(--ink)}
+.pdp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:stretch}
+.pimg{position:relative;border-radius:24px;overflow:hidden;background:#fff;height:100%;min-height:420px;outline:1px solid var(--line)}
+.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pimg .ai{font-size:11px;bottom:12px;left:12px}
+.pimg .tagp{top:18px;right:18px;font-size:14px;padding:6px 14px}
+.pinfo{display:flex;flex-direction:column}
+.pill{align-self:flex-start;display:inline-block;font-size:13px;font-weight:500;color:var(--brand);border:1px solid currentColor;border-radius:999px;padding:3px 12px}
+.pdp h1{font-size:clamp(26px,2.4vw,36px);line-height:1.15;margin:12px 0 8px;font-weight:700}
+.pdp .lead{font-size:17px;color:var(--mute);margin:0 0 12px;line-height:1.5}
+.rate{margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+.stars{display:inline-flex;gap:2px}.stars svg{width:18px;height:18px}
+.rate b{color:var(--ink);font-weight:700}
+.rate .dot{width:4px;height:4px;border-radius:50%;background:var(--line)}
+.box{margin-top:20px;border:1px solid var(--line);border-radius:24px;padding:24px;background:var(--soft);display:flex;flex-direction:column;gap:16px}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pprice{display:flex;align-items:baseline;gap:8px;margin:0}
+.pprice b{font-size:clamp(30px,2.6vw,38px);font-weight:700;line-height:1;color:var(--ink)}
+.pprice small{font-size:15px;color:var(--mute)}
+.pnote{font-size:13px;color:var(--mute);margin:-8px 0 0;line-height:1.45}
+.pact .buy,.box>.buy{width:100%;min-height:56px;font-size:17px;background:var(--y);color:var(--i);border-color:var(--y)}
+.box>.buy:hover,.box>.buy:focus-visible{background:var(--c);border-color:var(--c);color:#fff}
+.share{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 16px;font-size:14px;font-weight:500;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.share:hover,.share:focus-visible,.share.done{border-color:var(--brand);color:var(--brand)}
+.oks{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 16px}
+.ok{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.2;color:var(--mute);white-space:nowrap}
+.ok svg{width:18px;height:18px;color:var(--brand);stroke-width:1.8}
+.verdict{display:flex;gap:16px;align-items:flex-start;margin:16px 0 0;padding:18px 24px;border-radius:24px;border:1px solid var(--line);position:relative}
+.verdict img{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--p)}
+.verdict h2{font-family:Rubik,sans-serif;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--brand);margin:2px 0 6px}
+.verdict blockquote{margin:0;font-size:clamp(16px,1.3vw,18px);line-height:1.5;color:var(--ink)}
+.verdict cite{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:8px}
+.how{margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--line);padding-top:clamp(32px,4vw,48px)}
+.how h2,.rel h2{font-size:clamp(24px,2.6vw,34px);color:var(--brand);margin:0 0 20px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:st}
+.steps li{counter-increment:st;border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.steps li::before{content:counter(st);font-family:Fredoka,Rubik,sans-serif;font-weight:700;font-size:20px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--y);color:var(--i);margin-bottom:6px}
+.steps b{font-size:17px}.steps span{font-size:14px;color:var(--mute);line-height:1.45}
+.rel{margin-top:clamp(48px,6vw,80px)}
+.bar{display:none}
+@media (max-width:820px){
+  .pdp-grid{grid-template-columns:1fr}
+  .pinfo{position:static}
+  .pimg{height:auto;min-height:0;aspect-ratio:1}
+  .crumb{display:none}
+  .oks{flex-direction:column;align-items:flex-start}
+  .prow{display:contents}
+  .box .pprice{order:0;white-space:nowrap}.box .pnote{order:1;margin-top:-6px}.box>.buy{order:2}.box .share{order:3;width:100%;justify-content:center;white-space:nowrap;min-height:48px;font-size:15px}.box .oks{order:4}
+  .steps{grid-template-columns:1fr}
+  .bar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:15;gap:12px;align-items:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -10px 30px #0004;transform:translateY(110%);transition:transform .2s}
+  .bar.on{transform:none}
+  .bar .bp{font-family:Fredoka,Rubik,sans-serif;font-weight:700;font-size:22px;white-space:nowrap}.bar .bp small{font-family:Rubik,sans-serif;font-weight:400;font-size:12px;color:var(--mute);margin-inline-end:4px}
+  .bar .buy{flex:1;min-height:48px;background:var(--y);color:var(--i);border-color:var(--y);font-size:15px}
+  body.bar-on #aw{bottom:84px}
+  body.pdp-on footer{padding-bottom:90px}
+}
+html.aw-still .bar{transition:none}
+
+@media (max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:820px){
+  .hero .wrap{display:flex;flex-direction:column;text-align:center;min-height:0;max-height:none;padding-block:clamp(36px,8vw,64px)}
+  .hero .wrap>div:first-child{display:flex;flex-direction:column;align-items:center}
+  .hero h1{font-size:clamp(46px,13vw,80px)}
+  .hero p{margin-inline:auto}
+  .ctas{justify-content:center}
+  .photo img{aspect-ratio:4/3;max-height:none;object-position:50% 40%}
+  nav{display:none}
+  .theme{margin-inline-start:auto}
+  .trust{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media (max-width:480px){
+  .info{padding:12px}
+  .buy,.more{font-size:13px;font-weight:700;line-height:1.2;min-height:42px;padding:6px 8px;gap:0;width:100%;text-align:center}
+  .card h3{font-size:15px}
+  .row{flex-direction:column;align-items:stretch}
+  .hero p{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* accessibility widget */
+#aw{position:fixed;bottom:18px;left:18px;z-index:20;font:500 15px Rubik,system-ui,sans-serif}
+#aw-btn{width:56px;height:56px;border-radius:50%;border:3px solid #fff;background:#2D3BF0;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px #0004}
+#aw-btn svg{width:30px;height:30px;fill:currentColor}
+#aw-btn:focus-visible{outline:3px solid #FFC93C;outline-offset:3px}
+#aw-panel{position:absolute;bottom:68px;left:0;width:min(320px,calc(100vw - 36px));max-height:calc(100vh - 110px);overflow:auto;background:#fff;color:#121212;border:2px solid #121212;border-radius:18px;padding:16px;box-shadow:0 14px 34px #0005}
+#aw-panel[hidden]{display:none}
+#aw-panel h2{font:700 19px Fredoka,Rubik,sans-serif;margin:0 0 12px;color:#2D3BF0}
+#aw-panel .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#aw-panel button{min-height:48px;border:2px solid #d6d3ca;border-radius:12px;background:#F3F0E8;color:#121212;font:500 14px Rubik,sans-serif;cursor:pointer;padding:6px 8px;line-height:1.2}
+#aw-panel button[aria-pressed=true]{background:#2D3BF0;border-color:#2D3BF0;color:#fff}
+#aw-panel button:focus-visible{outline:3px solid #2D3BF0;outline-offset:2px}
+#aw-panel .size{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+#aw-panel .size span{flex:1;text-align:center}
+#aw-panel .size button{width:48px;font-size:20px;font-weight:700}
+#aw-panel .foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+#aw-panel .foot a{color:#2D3BF0;text-decoration:underline}
+#aw-panel #aw-reset{min-height:40px;padding:4px 14px}
+html.aw-contrast body > :not(#aw), html.aw-contrast body > :not(#aw) *{background:#000!important;color:#fff!important;border-color:#fff!important;box-shadow:none!important;text-shadow:none!important}
+html.aw-contrast body > :not(#aw) a, html.aw-contrast body > :not(#aw) a *{color:#FFE500!important}
+html.aw-contrast body > :not(#aw) img{filter:none}
+html.aw-gray body > :not(#aw){filter:grayscale(1)}
+html.aw-links body > :not(#aw) a{text-decoration:underline!important;text-underline-offset:3px;outline:2px dashed currentColor;outline-offset:2px}
+html.aw-font body > :not(#aw), html.aw-font body > :not(#aw) *{font-family:Arial,"Segoe UI",sans-serif!important;letter-spacing:.02em}
+html.aw-still *,html.aw-still *::before,html.aw-still *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+html.aw-still .card:hover,html.aw-still .btn:hover{transform:none!important}
+html.aw-still .card:hover .img img{transform:none!important}
+@media print{#aw{display:none}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#shop">דלג למוצרים</a>
+
+<div id="ig" role="note"><div class="wrap">
+  <span>אתם בדפדפן של אינסטגרם. כדי לקנות מחוברים לחשבון: <b>⋯</b> למעלה ← <b>פתח בדפדפן</b> <span class="en" lang="en" style="white-space:nowrap">(Open in browser)</span>.</span>
+  <button type="button" id="igx" aria-label="סגירה">✕</button>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <a class="mark" href="#" lang="en" aria-label="Pawsome Finds, לראש העמוד">PAWS<span class="ball"><svg width="12" height="12" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><ellipse cx="24" cy="31" rx="9" ry="8"/><ellipse cx="12" cy="21" rx="4" ry="5"/><ellipse cx="19" cy="13" rx="4" ry="5"/><ellipse cx="29" cy="13" rx="4" ry="5"/><ellipse cx="36" cy="21" rx="4" ry="5"/></svg></span>ME FINDS</a>
+  <nav aria-label="קטגוריות">
+    <a href="#shop" data-cat="all" class="on" aria-current="true">הכל</a>
+    <a href="#shop" data-cat="purim">תחפושות פורים</a>
+    <a href="#shop" data-cat="winter">ביגוד חורף</a>
+    <a href="#shop" data-cat="walk">יוצאים לטיול</a>
+    <a href="#shop" data-cat="clean">אחרי השלולית</a>
+    <a href="#shop" data-cat="home">פינה בבית</a>
+  </nav>
+  <button type="button" class="theme" id="theme" aria-label="מצב בהיר" title="מצב בהיר/כהה"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</div></header>
+
+<main id="main">
+<section class="hero" aria-labelledby="h1"><div class="wrap">
+  <div>
+    <span class="kick">נבדק אישית על ידי תחש בררן במיוחד</span>
+    <h1 id="h1">סניף פסל אלפים.<br><span>אלה עברו.</span></h1>
+    <p>אנחנו עוברים על אלפי מוצרים לכלבים ומחפשים את מה שלא מוצאים בחיפוש הראשון: ציוד חכם לטיול ולבית, טיפוח, ותחפושות שגורמות לכל הרחוב לעצור.</p>
+    <div class="ctas">
+      <a class="btn y" href="#shop">לכל המוצרים</a>
+    </div>
+  </div>
+  <div class="photo">
+    <img src="sniff-hero.jpg" width="1264" height="848" alt="סניף, תחש חום עם משקפיים, בודק מסמכים ליד שולחן בסלון">
+    <div class="stamp" aria-hidden="true">סניף<small>בודק איכות ראשי</small></div>
+  </div>
+</div></section>
+
+<aside class="disc" aria-label="גילוי נאות"><div class="wrap"><p><b>גילוי נאות:</b> חלק מהקישורים בדף הם קישורי שותפים. רכישה דרכם עשויה לזכות אותנו בעמלה, בלי תוספת למחיר שלכם.</p><p><b>תמונות:</b> תמונות המוצרים הן הדמיות שנוצרו בבינה מלאכותית, עם סניף. המוצר בפועל מוצג בדף המוצר בחנות.</p></div></aside>
+
+<ul class="trust" aria-label="איך אנחנו בוחרים">
+  <li><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><b>שקיפות מלאה</b><small>דירוג ומכירות כמו שהם בחנות</small></li>
+  <li><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><b>לא מהחיפוש הראשון</b><small>מחפשים עמוק, מוצאים מיוחד</small></li>
+  <li><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 13.5c-3 0-5.5 2.6-5.5 4.7 0 1.5 1.2 2.3 2.6 2.3 1.2 0 1.8-.6 2.9-.6s1.7.6 2.9.6c1.4 0 2.6-.8 2.6-2.3 0-2.1-2.5-4.7-5.5-4.7z"/><ellipse cx="5.2" cy="10.6" rx="1.8" ry="2.3"/><ellipse cx="9.2" cy="6" rx="1.8" ry="2.4"/><ellipse cx="14.8" cy="6" rx="1.8" ry="2.4"/><ellipse cx="18.8" cy="10.6" rx="1.8" ry="2.3"/></svg><b>עבר את סניף</b><small>כל מוצר נבחר ידנית</small></li>
+</ul>
+
+<section class="shop wrap" id="shop" aria-labelledby="ttl" tabindex="-1">
+  <div class="shead">
+    <div>
+      <h2 id="ttl">כל המוצרים</h2>
+      <p id="sub">הנבחרים של סניף, לפי קטגוריה.</p>
+    </div>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="סינון לפי קטגוריה"></div>
+  <div class="grid" id="grid" role="list"></div>
+  <p class="sample">המחירים, הדירוגים ומספרי המכירות נלקחו מאליאקספרס ב-28.12.2026 ועשויים להשתנות. המחיר הסופי, כולל משלוח, מוצג בחנות.</p>
+</section>
+
+<section class="pdp wrap" id="pdp" aria-labelledby="pdp-t" tabindex="-1"></section>
+</main>
+
+
+
+<footer><div class="wrap">
+  <span class="brandline"><span lang="en">© Pawsome Finds</span> · נבחר באהבה בתל אביב 🐾</span>
+  <span>המחירים והזמינות נקבעים בחנות ועשויים להשתנות. חלק מהקישורים הם קישורי שותפים. <a href="#a11y" data-a11y>הצהרת נגישות</a></span>
+</div></footer>
+
+<dialog class="a11y" id="a11y" aria-labelledby="a11y-h"><div class="dlg">
+  <button type="button" class="dlg-x" id="a11y-x" aria-label="סגירת הצהרת הנגישות">✕</button>
+  <h2 id="a11y-h">הצהרת נגישות</h2>
+  <p>אנחנו רוצים שכל אחד ואחת יוכלו לגלוש בדף בנוחות. הדף נבנה לפי תקן ישראלי 5568, המבוסס על הנחיות WCAG 2.0 ברמה AA.</p>
+  <h3>מה עשינו בדף</h3>
+  <ul>
+    <li>אפשר לנווט בכל הדף עם המקלדת בלבד, וכל רכיב שמקבל פוקוס מסומן במסגרת בולטת.</li>
+    <li>קישור "דלג למוצרים" בראש הדף, וכותרות ואזורים מסומנים לקוראי מסך.</li>
+    <li>לכל תמונה יש תיאור טקסט, ולכל כפתור רכישה יש שם מלא של המוצר.</li>
+    <li>ניגודיות צבעים לפי התקן, במצב בהיר ובמצב כהה.</li>
+    <li>הדף מתאים לטלפון ולמחשב, ואפשר להגדיל את הטקסט עד 200% בלי לאבד תוכן.</li>
+    <li>מי שהגדיר במכשיר "הפחתת תנועה" יקבל דף בלי אנימציות.</li>
+    <li>תפריט נגישות (הכפתור העגול בפינת המסך): הגדלת טקסט, ניגודיות גבוהה, גווני אפור, הדגשת קישורים, גופן קריא ועצירת אנימציות.</li>
+    <li>שינוי קטגוריה מוכרז לקוראי מסך, כולל מספר המוצרים שמוצגים.</li>
+  </ul>
+  <h3>מגבלות ידועות</h3>
+  <p>כפתורי הרכישה מובילים לאתר אליאקספרס. הנגישות שם באחריות החנות ולא בשליטתנו.</p>
+  <h3>נתקלתם בבעיה?</h3>
+  <p>נשמח לשמוע ולתקן. רכזת הנגישות: <span id="a11y-contact">[שם ופרטי קשר, יעודכן]</span>. נשתדל לענות תוך 5 ימי עבודה.</p>
+  <p>ההצהרה עודכנה ב-20.12.2026.</p>
+</div></dialog>
+
+<div id="aw">
+  <div id="aw-panel" role="dialog" aria-modal="false" aria-labelledby="aw-h" hidden>
+    <h2 id="aw-h">התאמות נגישות</h2>
+    <div class="size" role="group" aria-label="גודל טקסט">
+      <button type="button" id="aw-minus" aria-label="הקטנת טקסט">−</button>
+      <span id="aw-size" aria-live="polite">גודל טקסט 100%</span>
+      <button type="button" id="aw-plus" aria-label="הגדלת טקסט">+</button>
+    </div>
+    <div class="g">
+      <button type="button" data-aw="contrast" aria-pressed="false">ניגודיות גבוהה</button>
+      <button type="button" data-aw="gray" aria-pressed="false">גווני אפור</button>
+      <button type="button" data-aw="links" aria-pressed="false">הדגשת קישורים</button>
+      <button type="button" data-aw="font" aria-pressed="false">גופן קריא</button>
+      <button type="button" data-aw="still" aria-pressed="false">עצירת אנימציות</button>
+    </div>
+    <div class="foot">
+      <a href="#a11y" id="aw-stmt" data-a11y>הצהרת נגישות</a>
+      <button type="button" id="aw-reset">איפוס</button>
+    </div>
+  </div>
+  <button type="button" id="aw-btn" aria-expanded="false" aria-controls="aw-panel" aria-label="תפריט נגישות"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="3.6" r="2.1"/><path d="M20.4 7.2c-2.6.7-5.4 1-8.4 1s-5.8-.3-8.4-1l-.5 1.9c2.1.6 4.4.9 6.7 1.1v3.4l-2.2 7.6 1.9.6 2.5-7.1 2.5 7.1 1.9-.6-2.2-7.6v-3.4c2.3-.2 4.6-.5 6.7-1.1z"/></svg></button>
+</div>
+
+<script>
+{
+  /* Products. Fill url (https) and price (e.g. '₪39') once the affiliate links exist. */
+  const cats = [
+    {id:'purim', name:'תחפושות פורים', sub:'סניף מדד את כולן. אתם רק בוחרים בתור מה הוא יוצא השנה.'},
+    {id:'winter', name:'ביגוד חורף', sub:'מעילים ומגפיים לימים הקרים והגשומים.'},
+    {id:'walk', name:'יוצאים לטיול', sub:'רתמות, רצועות וציוד לדרך.'},
+    {id:'clean', name:'אחרי השלולית', sub:'טיפוח וניקוי, בלי פרווה על הספה.'},
+    {id:'home', name:'פינה בבית', sub:'קערות, משטחים ופינה עם השם של הכלב.'}
+  ];
+  /* Products chosen by the owner, 28.12.2026: url is the exact affiliate link she gave. Price, rating and sales from the product page that day; rating is left empty where the product has no reviews of its own. */
+  /* Sniff's verdict for each product page */
+  const verdict = {"n1": "ארבע נעליים לארבע רגליים. הלכתי בשלוליות של דיזנגוף וחזרתי הביתה עם כפות יבשות.", "n2": "רשת קלה שלא מחממת, ופרחים שמתאימים לשדרה. אני נראה טוב ומרגיש חופשי.", "n3": "צד אחד אוסף את השיער שנושר, הצד השני מחליק. הספה סוף סוף נשארת נקייה.", "n4": "לא אכפת לי מגשם כשאני בפנים. והפסים זוהרים בערב, אז רואים אותי מרחוק.", "n5": "יושב גבוה, רואה מהחלון וחגור. נסיעות לסבתא נהיו הרבה יותר רגועות.", "n6": "סופג הכל ונכנס לכביסה. מושלם לגורים, ולימים שלא מספיקים לצאת.", "n7": "השם שלי חרוט על הקערה, אז אף אחד בבית לא מתבלבל של מי הארוחה.", "n8": "הפרצוף שלי מתחת לקערה. אוכל מסודר, רצפה נקייה, ואני מרגיש כמו כוכב.", "n9": "חמישה מטר של חופש, ונעילה בלחיצה כשצריך. בטיילת זה בדיוק מה שאני אוהב.", "u1": "ברחוב קראו לי מלך. אני בסך הכל תחש, אבל רעמה זו רעמה.", "u2": "פרוותי, קל ללבוש ולא מפריע לזוז. אפשר להמשיך לחגוג כל היום.", "u3": "חם, רך ומצחיק. כולם רצו תמונה עם הפנדה הכי ארוכה בעיר.", "u4": "סוף סוף תחפושת שמבינה אותי. נקניקייה בתוך לחמנייה, הכי אני.", "u5": "שריר זה עניין של גישה. לבשתי אותן, ופתאום כולם בפארק פינו לי מקום.", "u6": "צריך לבחור דמות אחת, ואני בחרתי פיראט. האוצר שלי הוא חטיפים.", "u7": "קפוצ'ון רך עם כובע של דינוזאור. מתאים לפורים וגם לערבים הקרים."};
+  const products = [
+    {id:'u4', cat:'purim', name:"תחפושת נקניקייה", desc:"לחמנייה, נקניק וחרדל. נתפרה בשביל תחשים", price:'64.69', rating:'', reviews:'', sold:'', url:'https://s.click.aliexpress.com/e/_c3iWxP6o', tag:'מומלץ'},
+    {id:'u1', cat:'purim', name:"פאת רעמת אריה", desc:"כובע פרוותי שהופך כל כלב למלך", price:'16.90', rating:'', reviews:'', sold:'', url:'https://s.click.aliexpress.com/e/_c4rNydS0'},
+    {id:'u3', cat:'purim', name:"תחפושת פנדה עם כובע", desc:"אוברול פרוותי עם אוזניים עגולות", price:'26.59', rating:'4.9', reviews:'7', sold:'38', url:'https://s.click.aliexpress.com/e/_c36Cuh20'},
+    {id:'u5', cat:'purim', name:"תחפושת זרועות שריר", desc:"זרועות מקועקעות שמתחברות לגב", price:'39.39', rating:'5.0', reviews:'1', sold:'10', url:'https://s.click.aliexpress.com/e/_c3TypFWC'},
+    {id:'u6', cat:'purim', name:"תחפושות דמויות לכלב", desc:"פיראט, דלעת, עטלף ועוד דמויות", price:'40.39', rating:'5.0', reviews:'8', sold:'20', url:'https://s.click.aliexpress.com/e/_c2RV2Ass'},
+    {id:'u2', cat:'purim', name:"וסט חיות מצויר", desc:"פיל או חזרזיר, פרוותי וקל ללבוש", price:'16.49', rating:'4.0', reviews:'1', sold:'37', url:'https://s.click.aliexpress.com/e/_c4rvGhTi'},
+    {id:'u7', cat:'purim', name:"קפוצ'ון חיות פרוותי", desc:"דינוזאור, צפרדע או אריה", price:'25.19', rating:'5.0', reviews:'1', sold:'4', url:'https://s.click.aliexpress.com/e/_c32NT4Xe'},
+    {id:'n4', cat:'winter', name:"מעיל חורף עמיד למים", desc:"פסים מחזירי אור ובטנה חמה", price:'108.91', rating:'4.7', reviews:'3', sold:'13', url:'https://s.click.aliexpress.com/e/_c4K4M0IM', tag:'מומלץ'},
+    {id:'n1', cat:'winter', name:"מגפיים לכלב, סט של 4", desc:"גומי גמיש עם סוליה נגד החלקה", price:'88.46', rating:'4.7', reviews:'9', sold:'92', url:'https://s.click.aliexpress.com/e/_c3mrxQBm'},
+    {id:'n2', cat:'walk', name:"רתמת רשת עם פרחים", desc:"רשת נושמת וקלה בהדפס פרחים", price:'65.34', rating:'4.9', reviews:'16', sold:'34', url:'https://s.click.aliexpress.com/e/_c4EmGhrw'},
+    {id:'n9', cat:'walk', name:"רצועה נגללת 3 או 5 מטר", desc:"נעילה בלחיצה וידית נוחה", price:'26.90', rating:'', reviews:'', sold:'', url:'https://s.click.aliexpress.com/e/_c3EaJz0c'},
+    {id:'n5', cat:'walk', name:"מיטת רכב לכלב", desc:"מושב מרופד שנחגר למושב האחורי", price:'129.39', rating:'', reviews:'', sold:'7', url:'https://s.click.aliexpress.com/e/_c3qfv1Qo'},
+    {id:'n3', cat:'clean', name:"מברשת להסרת פרווה 2 ב-1", desc:"אוספת שיער מת ומחליקה את הפרווה", price:'46.02', rating:'4.8', reviews:'164', sold:'1,000+', url:'https://s.click.aliexpress.com/e/_c3KQqg5E', tag:'מומלץ'},
+    {id:'n7', cat:'home', name:"קערה קרמית עם השם של הכלב", desc:"חריטה אישית בשם לבחירתכם", price:'56.59', rating:'', reviews:'', sold:'', url:'https://s.click.aliexpress.com/e/_c3MF4jRa'},
+    {id:'n8', cat:'home', name:"פלייסמט עם התמונה והשם", desc:"מודפס בתמונה ובטקסט שלכם", price:'65.39', rating:'', reviews:'', sold:'', url:'https://s.click.aliexpress.com/e/_c3nPJnmY'},
+    {id:'n6', cat:'home', name:"משטח אילוף רחיץ", desc:"סופג, לא מחליק ונכנס לכביסה", price:'17.79', rating:'5.0', reviews:'4', sold:'29', url:'https://s.click.aliexpress.com/e/_c4aklIWM'}
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safe = u => /^https:\/\//.test(u) ? u : '';
+
+  const catName = id => (cats.find(c => c.id === id) || {}).name || '';
+  const purl = p => '#p-' + p.id;
+  const buyLink = (p, cls) => {
+    const u = safe(p.url);
+    return u
+      ? `<a class="btn buy ${cls || ''}" href="${esc(u)}" rel="sponsored noopener" target="_blank" data-id="${esc(p.id)}">לרכישה ישירה מהספק<span class="sr"> של ${esc(p.name)} באליאקספרס, נפתח בחלון חדש</span></a>`
+      : `<span class="btn buy off">בקרוב</span>`;
+  };
+  const meta = p => {
+    const r = p.rating ? `<span class="star" aria-hidden="true">★ ${esc(p.rating)}</span><span class="sr">דירוג ${esc(p.rating)} מתוך 5, </span><span aria-hidden="true"> (${esc(p.reviews)})${p.sold ? ' · ' : ''}</span><span class="sr">${esc(p.reviews)} ביקורות${p.sold ? ', ' : ''}</span>` : '';
+    const so = p.sold ? `${esc(p.sold)} נמכרו` : '';
+    return r || so ? `<p class="meta">${r}${so}</p>` : `<p class="meta new">חדש באתר</p>`;
+  };
+  const card = p => {
+    const price = p.price ? `<span class="price"><small>החל מ-</small><span class="sr">מחיר </span>₪${esc(p.price)}</span>` : `<span class="price na">המחיר בחנות</span>`;
+    return `<article class="card" role="listitem" aria-labelledby="t-${esc(p.id)}">
+      <a class="img" href="${purl(p)}" tabindex="-1" aria-hidden="true">${p.tag ? `<span class="tagp">${esc(p.tag)}</span>` : ''}<img src="img/${esc(p.id)}.jpg" alt="" loading="lazy" width="800" height="800"><span class="ai">התוכן נוצר באמצעות AI</span></a>
+      <span class="sr" role="img" aria-label="${esc('הדמיה: סניף עם ' + p.name + '. התוכן נוצר באמצעות AI')}"></span>
+      <div class="info">
+        <span class="cat">${esc(catName(p.cat))}</span>
+        ${p.tag ? `<span class="sr">${esc(p.tag)}. </span>` : ''}<h3 id="t-${esc(p.id)}"><a href="${purl(p)}">${esc(p.name)}</a></h3>
+        <p class="desc">${esc(p.desc)}</p>
+        ${meta(p)}
+        <div class="row">${price}<a class="btn more" href="${purl(p)}"><span>לעמוד המוצר המלא</span><span class="sr"> של ${esc(p.name)}</span></a>${buyLink(p)}</div>
+      </div>
+    </article>`;
+  };
+
+  /* Product page */
+  const pdp = document.getElementById('pdp');
+  const ico = (d, cls) => `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 24 24" aria-hidden="true" focusable="false">${d}</svg>`;
+  const STAR = 'M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z';
+  const stars = r => {
+    let h = '';
+    for (let k = 0; k < 5; k++) {
+      const f = Math.max(0, Math.min(1, r - k)), gid = 'sg' + k + Math.random().toString(36).slice(2, 7);
+      h += `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="${gid}" x1="1" x2="0"><stop offset="${f}" stop-color="#FFC93C"/><stop offset="${f}" stop-color="#FFC93C" stop-opacity=".25"/></linearGradient></defs><path d="${STAR}" fill="url(#${gid})"/></svg>`;
+    }
+    return `<span class="stars">${h}</span>`;
+  };
+  const shareLink = () => window.top !== window ? 'https://claude.ai/artifact/4fo49u194LprxHo7m6Phcp' + location.hash : location.href;
+  const waLink = p => 'https://wa.me/?text=' + encodeURIComponent('מצאתי את זה באתר של Pawsome Finds, נבחר אישית על ידי סניף 🐾\n' + p.name + ', ' + p.desc + '\n' + shareLink().replace(location.hash, '') + '#p-' + p.id);
+  const renderPdp = p => {
+    const rel = products.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 4);
+    const v = verdict[p.id];
+    pdp.innerHTML = `
+      <div class="ptop">
+        <a class="back" href="#shop" data-back>${ico('<path d="M9 6l6 6-6 6"/>')}חזרה לכל המוצרים</a>
+        <nav class="crumb" aria-label="מיקום בדף"><a href="#shop" data-back data-cat="${esc(p.cat)}">${esc(catName(p.cat))}</a><span aria-hidden="true">‹</span><span aria-current="page">${esc(p.name)}</span></nav>
+      </div>
+      <div class="pdp-grid">
+        <div class="pimg">${p.tag ? `<span class="tagp">${esc(p.tag)}</span>` : ''}<img src="img/${esc(p.id)}.jpg" width="800" height="800" alt="${esc('הדמיה: סניף עם ' + p.name + '. התוכן נוצר באמצעות AI')}"><span class="ai" aria-hidden="true">התוכן נוצר באמצעות AI</span></div>
+        <div class="pinfo">
+          <span class="pill">${esc(catName(p.cat))}</span>
+          <h1 id="pdp-t">${esc(p.name)}</h1>
+          <p class="lead">${esc(p.desc)}</p>
+          ${p.rating || p.sold ? `<p class="rate">${p.rating ? `${stars(+p.rating)}<b aria-hidden="true">${esc(p.rating)}</b><span class="sr">דירוג ${esc(p.rating)} מתוך 5</span><span class="dot" aria-hidden="true"></span><span>${esc(p.reviews)} ביקורות</span>` : ''}${p.rating && p.sold ? '<span class="dot" aria-hidden="true"></span>' : ''}${p.sold ? `<span>${esc(p.sold)} נמכרו</span>` : ''}</p>` : ''}
+          <div class="box" id="buybox">
+            <div class="prow">${p.price ? `<p class="pprice"><small>החל מ-</small><b><span class="sr">מחיר </span>₪${esc(p.price)}</b></p>` : '<span></span>'}<a class="btn share" id="share" href="${esc(waLink(p))}" target="_blank" rel="noopener">${ico('<path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.5L3.5 20.5l1.4-4.6A8.4 8.4 0 1 1 20.5 11.6z"/><path d="M9 8.6c.2-.4.5-.4.8-.4h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.5.7c.2.1.3.3.3.5v.4c0 .3-.1.6-.4.8-.6.4-1.4.6-2.2.4-2.6-.7-4.7-2.8-5.4-5.4-.2-.7 0-1.5.4-2.3z"/>')}<span class="lbl">שיתוף בוואטסאפ</span><span class="sr"> (נפתח בחלון חדש)</span></a></div>
+            <p class="pnote">המחיר משתנה לפי מידה, צבע ומבצעים. המחיר המדויק, כולל משלוח, מוצג בחנות.</p>
+            ${buyLink(p)}
+                        <ul class="oks">
+              <li class="ok">${ico('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/>')}תשלום מאובטח בחנות</li>
+              <li class="ok">${ico('<path d="M3 7h18M3 12h18M3 17h12"/>')}מידה וצבע בדף הספק</li>
+              <li class="ok">${ico('<path d="M5 12.5l4.5 4.5L19 7.5"/>')}נבחר ידנית על ידי סניף</li>
+            </ul>
+          </div>
+          ${v ? `<figure class="verdict"><img src="img/sniff-face.jpg" width="240" height="240" alt=""><div><h2>חוות הדעת של סניף</h2><blockquote>${esc(v)}</blockquote><cite>סניף, בודק איכות ראשי</cite></div></figure>` : ''}
+        </div>
+      </div>
+      <section class="how" aria-labelledby="how-t">
+        <h2 id="how-t">איך קונים</h2>
+        <ol class="steps">
+          <li><b>לוחצים על הכפתור</b><span>ועוברים ישירות לדף המוצר אצל הספק באליאקספרס.</span></li>
+          <li><b>בוחרים מידה וצבע</b><span>שם מופיעים המחיר המעודכן, המבצעים וזמן המשלוח לישראל.</span></li>
+          <li><b>משלמים ישירות לספק</b><span>המחיר שלכם לא משתנה. אם קניתם דרכנו, סניף מקבל עוד חטיף.</span></li>
+        </ol>
+      </section>
+      ${rel.length ? `<section class="rel" aria-labelledby="rel-t"><h2 id="rel-t">עוד ב${esc(catName(p.cat))}</h2><div class="grid" role="list">${rel.map(card).join('')}</div></section>` : ''}
+      <div class="bar" id="bar" aria-hidden="true">${p.price ? `<span class="bp"><small>החל מ-</small>₪${esc(p.price)}</span>` : ''}${safe(p.url) ? `<a class="btn buy" href="${esc(safe(p.url))}" rel="sponsored noopener" target="_blank" tabindex="-1">לרכישה ישירה מהספק</a>` : ''}</div>`;
+    const bar = document.getElementById('bar'), box = document.getElementById('buybox');
+    if (bar && box && 'IntersectionObserver' in window) {
+      if (window._pdpIO) window._pdpIO.disconnect();
+      window._pdpIO = new IntersectionObserver(([e]) => { const on = !e.isIntersecting && e.boundingClientRect.top < 0; bar.classList.toggle('on', on); document.body.classList.toggle('bar-on', on); });
+      window._pdpIO.observe(box);
+    }
+  };
+  const route = () => {
+    const m = /^#p-([a-z]\d+)$/.exec(location.hash);
+    const p = m && products.find(x => x.id === m[1]);
+    document.body.classList.toggle('pdp-on', !!p);
+    document.body.classList.remove('bar-on');
+    if (window._pdpIO) { window._pdpIO.disconnect(); window._pdpIO = null; }
+    if (p) {
+      renderPdp(p);
+      document.title = p.name + ' | Pawsome Finds';
+      window.scrollTo(0, 0);
+      pdp.focus({preventScroll:true});
+    } else {
+      pdp.innerHTML = '';
+      document.title = baseTitle;
+    }
+    return !!p;
+  };
+  const baseTitle = document.title;
+  window.addEventListener('hashchange', () => { if (!route() && location.hash === '#shop') document.getElementById('shop').scrollIntoView(); });
+  const all = {id:'all', name:'כל המוצרים', sub:'הנבחרים של סניף, לפי קטגוריה.'};
+  const chips = document.getElementById('chips');
+  chips.innerHTML = [{id:'all', name:'הכל'}, ...cats].map(c =>
+    `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="false">${esc(c.name)}<span class="n" aria-hidden="true">${c.id === 'all' ? products.length : products.filter(p => p.cat === c.id).length}</span></button>`).join('');
+
+  const show = id => {
+    const c = id === 'all' ? all : cats.find(x => x.id === id) || all;
+    const list = c.id === 'all' ? products : products.filter(p => p.cat === c.id);
+    document.getElementById('ttl').textContent = c.name;
+    document.getElementById('sub').textContent = c.sub;
+    document.getElementById('count').textContent = (c.id === 'all' ? '' : c.name + ': ') + list.length + ' מוצרים';
+    document.getElementById('grid').innerHTML = list.length ? list.map(card).join('')
+      : '<div class="empty">סניף עדיין בודק מוצרים לקטגוריה הזו.</div>';
+    for (const b of document.querySelectorAll('[data-cat]')) {
+      const on = b.dataset.cat === c.id;
+      b.classList.toggle('on', on);
+      if (b.classList.contains('chip')) b.setAttribute('aria-pressed', on);
+      else if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    }
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-cat]');
+    if (b) { show(b.dataset.cat); if (b.tagName === 'A') document.getElementById('shop').focus({preventScroll:true}); }
+  });
+  show('all');
+  route();
+
+  /* Accessibility statement: opens as a dialog from the footer, the accessibility menu, or #a11y in the address. */
+  const dlg = document.getElementById('a11y');
+  let dlgFrom = null;
+  const openStmt = () => { dlgFrom = document.activeElement; if (!dlg.open) dlg.showModal(); };
+  document.addEventListener('click', e => {
+    const l = e.target.closest('[data-a11y]');
+    if (l) { e.preventDefault(); openStmt(); }
+  });
+  document.getElementById('a11y-x').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { if (location.hash === '#a11y') history.replaceState(null, '', location.pathname + location.search); if (dlgFrom && dlgFrom.focus) dlgFrom.focus(); });
+  if (location.hash === '#a11y') openStmt();
+
+  /* Light / dark toggle: dark by default, the choice is kept when the browser allows it. */
+  const tb = document.getElementById('theme'), rootEl = document.documentElement;
+  const setLabel = () => tb.setAttribute('aria-label', rootEl.dataset.theme === 'dark' ? 'מעבר למצב בהיר' : 'מעבר למצב כהה');
+  setLabel();
+  tb.addEventListener('click', () => {
+    rootEl.dataset.theme = rootEl.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('pf-theme', rootEl.dataset.theme); } catch (e) {}
+    setLabel();
+  });
+
+  /* Instagram / Facebook in-app browser hint. #ig in the address forces it on for previewing. */
+  const ig = document.getElementById('ig');
+  if (/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent || '') || location.hash === '#ig') ig.classList.add('on');
+  document.getElementById('igx').addEventListener('click', () => { ig.classList.remove('on'); document.querySelector('.mark').focus(); });
+  /* Accessibility widget: settings kept for the visit (and saved when the browser allows it). */
+  {
+    const root = document.documentElement, btn = document.getElementById('aw-btn'), panel = document.getElementById('aw-panel');
+    const KEY = 'pf-a11y';
+    let st = {size:100};
+    try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+    const apply = () => {
+      for (const b of panel.querySelectorAll('[data-aw]')) {
+        const k = b.dataset.aw, on = !!st[k];
+        root.classList.toggle('aw-' + k, on);
+        b.setAttribute('aria-pressed', on);
+      }
+      for (const el of document.body.children) if (el.id !== 'aw' && el.tagName !== 'SCRIPT') el.style.zoom = st.size === 100 ? '' : st.size / 100;
+      document.getElementById('aw-size').textContent = 'גודל טקסט ' + st.size + '%';
+    };
+    const open = on => {
+      panel.hidden = !on;
+      btn.setAttribute('aria-expanded', on);
+      if (on) panel.querySelector('button').focus();
+    };
+    btn.addEventListener('click', () => open(panel.hidden));
+    panel.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.aw) st[b.dataset.aw] = !st[b.dataset.aw];
+      else if (b.id === 'aw-plus') st.size = Math.min(160, st.size + 15);
+      else if (b.id === 'aw-minus') st.size = Math.max(100, st.size - 15);
+      else if (b.id === 'aw-reset') st = {size:100};
+      apply(); save();
+    });
+    document.getElementById('aw-stmt').addEventListener('click', () => open(false));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !panel.hidden) { open(false); btn.focus(); }
+    });
+    document.addEventListener('click', e => {
+      if (!panel.hidden && !e.target.closest('#aw')) open(false);
+    });
+    apply();
+  }
+}
+</script>
+</body>
+</html>
