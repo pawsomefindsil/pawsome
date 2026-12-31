@@ -503,6 +503,12 @@ html.aw-still .card:hover .img img{transform:none!important}
       window._pdpIO.observe(box);
     }
   };
+  /* Counts product views and buy clicks on the live site only (no cookies). */
+  const track = (k, id) => { if (!location.hostname.endsWith('.workers.dev') || !id) return; try { navigator.sendBeacon('/t', JSON.stringify({k, id})); } catch (e) {} };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a.buy');
+    if (a) track('buy', a.dataset.id || ((/^#p-([a-z]\d+)$/.exec(location.hash) || [])[1]));
+  });
   const route = () => {
     const m = /^#p-([a-z]\d+)$/.exec(location.hash);
     const p = m && products.find(x => x.id === m[1]);
@@ -511,6 +517,7 @@ html.aw-still .card:hover .img img{transform:none!important}
     if (window._pdpIO) { window._pdpIO.disconnect(); window._pdpIO = null; }
     if (p) {
       renderPdp(p);
+      track('product', p.id);
       document.title = p.name + ' | Pawsome Finds';
       window.scrollTo(0, 0);
       pdp.focus({preventScroll:true});
